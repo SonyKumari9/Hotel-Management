@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="registerApp" ng-controller="RegisterController">
+<head>
+  <meta charset="UTF-8">
+  <title>Register & Book - Kedarnath Yatra 2025</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #e3f2fd, #fffde7);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .form-card {
+      background: #ffffffcc;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      max-width: 850px;
+      margin: auto;
+    }
+    h2 {
+      color: #1b5e20;
+      font-weight: bold;
+    }
+    .btn-custom {
+      background: #43a047;
+      color: white;
+    }
+    .btn-custom:hover {
+      background: #2e7d32;
+    }
+    label {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container py-5">
+  <div class="form-card">
+    <h2 class="text-center mb-4">Register & Book Your Kedarnath Yatra 2025</h2>
+
+    <form ng-submit="submitForm()">
+      <!-- User Profile Section -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Name</label>
+          <input type="text" class="form-control" ng-model="formData.name" readonly>
+        </div>
+        <div class="col-md-6">
+          <label>Email</label>
+          <input type="email" class="form-control" ng-model="formData.email" readonly>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Phone</label>
+          <input type="tel" class="form-control" ng-model="formData.phone" maxlength="10">
+        </div>
+        <div class="col-md-6">
+          <label>Address</label>
+          <input type="text" class="form-control" ng-model="formData.address" required>
+        </div>
+      </div>
+
+      <hr>
+      <h5 class="mb-3 text-primary">Booking Details</h5>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Package Name</label>
+          <input type="text" class="form-control" ng-model="formData.packageName" required>
+        </div>
+        <div class="col-md-3">
+          <label>No. of Guests</label>
+          <input type="number" class="form-control" ng-model="formData.guests" min="1" required>
+        </div>
+        <div class="col-md-3">
+          <label>Travel Date</label>
+          <input type="date" class="form-control" ng-model="formData.date" required>
+        </div>
+      </div>
+
+      <button class="btn btn-custom w-100 mt-3" type="submit" ng-disabled="successMsg">Submit Booking</button>
+    </form>
+
+    <!-- Success or Failure Message -->
+    <div class="mt-4 text-center fw-bold"
+         ng-class="{'text-success': status === 'success', 'text-danger': status === 'error'}"
+         ng-if="message">
+      {{message}}
+    </div>
+  </div>
+</div>
+
+<!-- AngularJS -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<script>
+  var app = angular.module('registerApp', []);
+  app.controller('RegisterController', function ($scope, $http) {
+    $scope.formData = {};
+    $scope.status = null;
+    $scope.message = null;
+
+    const username = localStorage.getItem("loggedInUser");
+
+    if (!username) {
+      alert("User not logged in");
+      return;
+    }
+
+    // Pre-fill user details
+    $http.get("http://localhost:8089/auth/getting", {
+      params: { username: username }
+    }).then(function (response) {
+      const user = response.data;
+      $scope.formData.username = user.username;
+      $scope.formData.name = user.name;
+      $scope.formData.email = user.email;
+      $scope.formData.phone = user.phone;
+    }).catch(function (error) {
+      console.error("Error fetching user:", error);
+    });
+
+    $scope.submitForm = function () {
+      const bookingData = {
+        username: $scope.formData.username,
+        name: $scope.formData.name,
+        email: $scope.formData.email,
+        phone: $scope.formData.phone,
+        address: $scope.formData.address,
+        packageName: $scope.formData.packageName,
+        guests: $scope.formData.guests,
+        date: $scope.formData.date
+      };
+
+      $http.post("http://localhost:8089/api/bookings/book", bookingData)
+        .then(function (response) {
+          if (response.data.status === "success") {
+            $scope.status = "success";
+            $scope.message = response.data.message;
+
+            setTimeout(function () {
+              window.location.href = "my-profile.html";
+            }, 1200);
+          } else {
+            $scope.status = "error";
+            $scope.message = response.data.message || "Booking failed.";
+          }
+        }).catch(function (error) {
+          console.error("Booking failed with status:", error.status);
+          $scope.status = "error";
+          $scope.message = (error.data && error.data.message) || "Booking failed.";
+        });
+    };
+  });
+</script>
+
+</body>
+</html>

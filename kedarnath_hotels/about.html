@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="yatraApp" ng-controller="AboutController">
+<head>
+  <meta charset="UTF-8">
+  <title>About Kedarnath Yatra</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to top, #001d33, #003366, #004c99);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .hero-section {
+      background: url('http://localhost:8089/images/shiva.jpg') no-repeat center center;
+      background-size: cover;
+      height: 90vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      color: #ffeb99;
+      text-shadow: 2px 2px 10px #000;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #ffffffcc;
+    }
+
+    .section {
+      padding: 60px 20px;
+    }
+
+    .section h2 {
+      color: #ffe082;
+      text-shadow: 0 0 10px #ffb300;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .timeline-item {
+      margin: 30px auto;
+      padding: 20px;
+      border-left: 5px solid #ffeb3b;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    .timeline-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.02);
+    }
+
+    .timeline-item h4 {
+      color: #ffd54f;
+    }
+
+    .btn-learn {
+      background-color: #ffc107;
+      border: none;
+      color: #000;
+      padding: 8px 18px;
+      margin-top: 10px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-learn:hover {
+      background-color: #ffca28;
+    }
+
+    .quote-carousel {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 40px 20px;
+      text-align: center;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #fff;
+      margin: 40px 0;
+    }
+
+    .quote-carousel::before {
+      content: '“';
+      font-size: 3rem;
+      color: #ffd54f;
+    }
+
+    .quote-carousel::after {
+      content: '”';
+      font-size: 3rem;
+      color: #ffd54f;
+    }
+
+    .footer {
+      background: #001f33;
+      text-align: center;
+      padding: 20px;
+      color: #ccc;
+      margin-top: 30px;
+      border-top: 2px solid #ffc107;
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+
+
+<style>
+  .timeline {
+    border-left: 4px solid #198754;
+    margin-left: 10px;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+  }
+
+  .timeline-item::before {
+    content: "⏺️";
+    position: absolute;
+    left: -30px;
+    font-size: 18px;
+    color: #198754;
+    top: 5px;
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1>Kedarnath Yatra</h1>
+      <p>Explore the sacred story, spiritual purpose, and timeless significance of this divine pilgrimage.</p>
+    </div>
+  </div>
+
+
+  <!-- Uttarakhand Story & Kedarnath Cloudburst Section -->
+   <div class="row">
+  <!-- Left Column -->
+  <div class="col-md-6">
+    <div class="section container" ng-init="showUttarakhandInfo=false">
+      <h2>Story & 2013 Kedarnath Cloudburst</h2>
+
+      <!-- Toggle Button -->
+      <button class="btn btn-outline-warning mb-1" ng-click="showUttarakhandInfo = !showUttarakhandInfo"
+        style="margin-left:250px; font-weight: bold; border-width: 2px;">
+        {{showUttarakhandInfo ? 'Hide' : 'Explore'}} the Journey of Dev Bhoomi
+      </button>
+
+      <!-- Story Content -->
+      <div class="bg-dark rounded shadow p-4 text-white" ng-if="showUttarakhandInfo">
+        <h5 class="text-info">Birth of Uttarakhand</h5>
+        <p>
+          Once a part of Uttar Pradesh, the hilly regions felt ignored. After decades of struggle,
+          <strong>Uttarakhand became a state on 9 Nov 2000</strong> to better serve its mountain people.
+        </p>
+
+        <h5 class="text-danger">The 2013 Kedarnath Tragedy</h5>
+        <p>
+          In June 2013, a <strong>cloudburst near Kedarnath</strong> caused deadly flash floods. The
+          <strong>Mandakini River</strong> overflowed, destroying everything — except the temple. Miraculously, a
+          massive boulder shielded it. Many believe it was Lord Shiva’s protection.
+        </p>
+
+        <h5 class="text-warning">Kedarnath Flood Timeline</h5>
+        <ul>
+          <li><strong>June 15:</strong> Continuous heavy rains begin.</li>
+          <li><strong>June 16:</strong> Cloudburst hits above Kedarnath.</li>
+          <li><strong>June 17:</strong> Flash floods destroy roads, bridges, and towns.</li>
+          <li><strong>June 18–30:</strong> Massive rescue operations — Army, NDRF, IAF save over 100,000 pilgrims.</li>
+        </ul>
+
+        <h5 class="text-success">Kedarnath Map</h5>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3484.606078441814!2d79.06689417547035!3d30.735203687795004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a78f1541b7e257%3A0x684b94ddc4b83a08!2sKedarnath%20Temple!5e0!3m2!1sen!2sin!4v1710392481482!5m2!1sen!2sin"
+          width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+
+        <h5 class="text-primary mt-1">🎵 Listen to Kedarnath Aarti</h5>
+        <div class="ratio ratio-16x9 mb-3">
+          <iframe src="https://www.youtube.com/embed/dRjF0E5Epz8" title="Kedarnath Aarti" allowfullscreen></iframe>
+        </div>
+
+        <h5 class="text-warning mt-4">🔗 Other Sacred Shiva Shrines</h5>
+        <ul>
+          <li>
+            <a href="https://en.wikipedia.org/wiki/Somnath_temple" target="_blank"
+              class="text-decoration-none text-warning">Somnath Jyotirlinga</a> – The first Jyotirlinga on the seashore
+            of Gujarat.
+          </li>
+          <li>
+            <a href="https://en.wikipedia.org/wiki/Trimbakeshwar_Shiva_Temple" target="_blank"
+              class="text-decoration-none text-warning">Trimbakeshwar</a> – Near the origin of Godavari River in
+            Maharashtra.
+          </li>
+          <li>
+            <a href="https://en.wikipedia.org/wiki/Mahakaleshwar_Jyotirlinga" target="_blank"
+              class="text-decoration-none text-warning">Mahakaleshwar</a> – Shiva as Time’s destroyer in Ujjain.
+          </li>
+        </ul>
+
+        <div class="mt-4 alert alert-info">
+          <strong>“Dev Bhoomi”</strong> is not just land — it’s a living spirit where Shiva’s presence still whispers in
+          the wind and thunders in the storm.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column -->
+  <div class="col-md-6">
+    <div class="section container mt-1" ng-init="showTimeline=false">
+      <h2>Latest Updates & Dev Bhoomi News</h2>
+
+      <button class="btn btn-outline-success mb-1" ng-click="showTimeline = !showTimeline"
+        style="margin-left: 250px; font-weight: bold; border-width: 2px;">
+        {{showTimeline ? 'Hide' : 'View'}} Year-wise Kedarnath
+      </button>
+
+      <div class="bg-light p-4 rounded shadow" ng-if="showTimeline">
+        <div class="timeline">
+          <!-- 2025 -->
+          <div class="timeline-item">
+            <h5 class="text-danger">📅 2025 – Tech + Tradition</h5>
+            <p style="font-weight: bold; color: black;">
+              <strong>Smart Tracking for Pilgrims:</strong> GPS wristbands and QR ID cards introduced for real-time tracking.<br>
+              <strong>Green Kedarnath:</strong> Over 5 lakh trees planted under "Green Kedarnath Mission".<br>
+              <strong>Disaster Readiness:</strong> AI-based prediction systems installed.<br>
+              <strong>Virtual Shiva Darshan:</strong> New AR/VR dome for Shiva Leelas.<br>
+              <strong>Plastic Ban & Solar Path:</strong> Solar-lit trek paths and plastic-free zones.
+            </p>
+          </div>
+
+          <!-- 2024 -->
+          <div class="timeline-item">
+            <h5 class="text-primary">📅 2024 – Spiritual Growth</h5>
+            <p style="font-weight: bold; color: black;">
+              <strong>Shiv Mahapuran Katha Mahotsav:</strong> 10-day katha event in Rudraprayag.<br>
+              <strong>Meditation Retreat:</strong> New meditation caves launched.<br>
+              <strong>Health & Help Centers:</strong> Medical & safety booths installed.<br>
+              <strong>Heritage Mural Wall:</strong> 250-meter Shiva-themed mural at Gaurikund.<br>
+              <strong>Wi-Fi Expansion:</strong> Free Wi-Fi from Guptkashi to Kedarnath.
+            </p>
+          </div>
+
+          <!-- 2023 -->
+          <div class="timeline-item">
+            <h5 class="text-success">📅 2023 – Post-Pandemic Revival</h5>
+            <p style="font-weight: bold; color: black;">
+              <strong>Record-breaking Pilgrims:</strong> 18+ lakh pilgrims after COVID.<br>
+              <strong>Ropeway Approved:</strong> ₹1,200 crore Sonprayag–Kedarnath ropeway.<br>
+              <strong>Live Darshan Revived:</strong> Global streaming via YouTube & DD.<br>
+              <strong>Online Helicopter Booking:</strong> Transparent digital booking.<br>
+              <strong>Disaster Centers Built:</strong> 12 shelters for monsoon emergencies.
+            </p>
+          </div>
+        </div>
+
+        <div class="alert alert-warning mt-4">
+          <strong>Note:</strong> Kedarnath is evolving — merging divine energy, modern tech, and eco-consciousness to
+          protect its spiritual and natural legacy.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+    <!-- Row Ended -->
+
+
+  <!-- History Section -->
+  <div class="section container" ng-init="loadAbout()">
+    <h2>History & Spiritual Significance</h2>
+
+    <div class="timeline-item" ng-repeat="item in aboutTimeline">
+      <h4>{{item.title}}</h4>
+      <p>{{item.brief}}</p>
+      <button class="btn btn-learn" ng-click="toggleDetail(item)">Learn More</button>
+      <p ng-if="item.showDetail">{{item.detail}}</p>
+    </div>
+  </div>
+
+
+  <!-- Explore More Section -->
+<div class="section container">
+  <h2>Explore More Divine Connections</h2>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="p-4 bg-dark rounded shadow" ng-click="showCloudburst = !showCloudburst" style="cursor:pointer;">
+        <h4 class="text-warning"><i class="bi bi-cloud-lightning-fill"></i> Miracle of the 2013 Cloudburst</h4>
+        <p ng-if="showCloudburst">
+          During the devastating 2013 floods, massive boulders mysteriously stopped right before the temple, sparing it from destruction. Locals and devotees believe it was Lord Shiva’s divine intervention protecting his abode.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="p-4 bg-dark rounded shadow" ng-click="showLingamInfo = !showLingamInfo" style="cursor:pointer;">
+        <h4 class="text-info"><i class="bi bi-gem"></i> The Jyotirlinga Mystery</h4>
+        <p ng-if="showLingamInfo">
+          Kedarnath houses one of the 12 Jyotirlingas, where Lord Shiva is said to manifest as infinite light. It’s the *hump* of the bull form he took to evade the Pandavas.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Shiva's  Sacred Places -->
+<div class="section container">
+  <h2>Sacred Shiva Temples</h2>
+  <div class="row text-center">
+    <div class="col-md-4 mb-4">
+      <div class="bg-gradient p-4 rounded shadow" ng-click="selectedPlace='Amarnath'">
+        <h5 class="text-light">Amarnath</h5>
+        <p class="text-secondary">The ice lingam shrine in Jammu & Kashmir, symbol of eternity.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="bg-gradient p-4 rounded shadow" ng-click="selectedPlace='Somnath'">
+        <h5 class="text-light">Somnath</h5>
+        <p class="text-secondary">First Jyotirlinga temple, rebuilt several times after invasions.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="bg-gradient p-4 rounded shadow" ng-click="selectedPlace='Mount Kailash'">
+        <h5 class="text-light">Mount Kailash</h5>
+        <p class="text-secondary">The celestial home of Lord Shiva in the Himalayas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-white mt-3" ng-if="selectedPlace">
+    <h4>About {{selectedPlace}}</h4>
+    <p ng-if="selectedPlace=='Amarnath'">
+      Amarnath Cave is one of the most sacred shrines. A natural ice lingam forms here each year. It is believed Lord Shiva explained the secret of immortality to Parvati here.
+    </p>
+    <p ng-if="selectedPlace=='Somnath'">
+      Somnath, located in Gujarat, is known as the Eternal Shrine. It was destroyed and rebuilt many times. It stands resilient like faith itself.
+    </p>
+    <p ng-if="selectedPlace=='Mount Kailash'">
+      Mount Kailash is considered the very throne of Shiva. No one has ever climbed it—legend says only pure souls may walk the path to moksha here.
+    </p>
+  </div>
+</div>
+
+
+
+<!-- <Somthing new > -->
+    <!-- Uttarakhand Wonders Section -->
+<div class="section container">
+  <h2>Wonders of Uttarakhand</h2>
+  <div class="row text-center">
+    <div class="col-md-3 mb-3" ng-click="selectedWonder='Valley of Flowers'" style="cursor:pointer;">
+      <div class="p-3 bg-dark rounded shadow">
+        <i class="bi bi-flower1 text-warning fs-2"></i>
+        <h6 class="mt-2 text-light">Valley of Flowers</h6>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3" ng-click="selectedWonder='Badrinath Temple'" style="cursor:pointer;">
+      <div class="p-3 bg-dark rounded shadow">
+        <i class="bi bi-house-heart text-danger fs-2"></i>
+        <h6 class="mt-2 text-light">Badrinath</h6>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3" ng-click="selectedWonder='Auli Snow Slopes'" style="cursor:pointer;">
+      <div class="p-3 bg-dark rounded shadow">
+        <i class="bi bi-snow text-info fs-2"></i>
+        <h6 class="mt-2 text-light">Auli</h6>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3" ng-click="selectedWonder='Tungnath Temple'" style="cursor:pointer;">
+      <div class="p-3 bg-dark rounded shadow">
+        <i class="bi bi-person-hearts text-pink fs-2"></i>
+        <h6 class="mt-2 text-light">Tungnath</h6>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-white mt-3" ng-if="selectedWonder">
+    <h4>{{selectedWonder}}</h4>
+    <p ng-if="selectedWonder=='Valley of Flowers'">
+      A UNESCO World Heritage Site, blooming with over 600 types of flora — believed to be touched by divine beings.
+    </p>
+    <p ng-if="selectedWonder=='Badrinath Temple'">
+      One of the four Char Dham, dedicated to Lord Vishnu — surrounded by snowy peaks and Alaknanda River.
+    </p>
+    <p ng-if="selectedWonder=='Auli Snow Slopes'">
+      Scenic skiing destination with snow-covered hills and a clear view of Nanda Devi — the Himalayan queen.
+    </p>
+    <p ng-if="selectedWonder=='Tungnath Temple'">
+      The highest Shiva temple in the world — where air feels thin, and devotion feels eternal.
+    </p>
+  </div>
+</div>
+
+<!-- Shiva Forms Flip Cards -->
+<div class="section container">
+  <h2>Divine Forms of Shiva</h2>
+  <div class="row text-center">
+    <div class="col-md-4 mb-4">
+      <div class="card text-dark" style="perspective: 1000px;" ng-mouseenter="flip1=true" ng-mouseleave="flip1=false">
+        <div class="card-body bg-light rounded shadow" ng-class="{'rotate-card': flip1}" style="transition: transform 0.6s; transform-style: preserve-3d;">
+          <div ng-if="!flip1">
+            <h5 class="card-title">Nataraja</h5>
+            <p>Dancing form of Shiva — rhythm of cosmos</p>
+          </div>
+          <div ng-if="flip1">
+            <h5 class="card-title text-success">Tandav of Time</h5>
+            <p>The cosmic dance destroys ignorance and ego</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card text-dark" style="perspective: 1000px;" ng-mouseenter="flip2=true" ng-mouseleave="flip2=false">
+        <div class="card-body bg-light rounded shadow" ng-class="{'rotate-card': flip2}" style="transition: transform 0.6s; transform-style: preserve-3d;">
+          <div ng-if="!flip2">
+            <h5 class="card-title">Ardhanarishvara</h5>
+            <p>Shiva + Shakti in one divine form</p>
+          </div>
+          <div ng-if="flip2">
+            <h5 class="card-title text-pink">Unity of Male & Female</h5>
+            <p>Balance of creation & compassion</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card text-dark" style="perspective: 1000px;" ng-mouseenter="flip3=true" ng-mouseleave="flip3=false">
+        <div class="card-body bg-light rounded shadow" ng-class="{'rotate-card': flip3}" style="transition: transform 0.6s; transform-style: preserve-3d;">
+          <div ng-if="!flip3">
+            <h5 class="card-title">Bhikshatana</h5>
+            <p>Wandering ascetic Shiva</p>
+          </div>
+          <div ng-if="flip3">
+            <h5 class="card-title text-primary">Lord of Renunciation</h5>
+            <p>Detached from all, yet protector of all</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Secret Blessing -->
+<div class="section text-center">
+  <button class="btn btn-warning" ng-click="showBlessing = !showBlessing">
+    Click to Receive Shiva’s Blessing
+  </button>
+  <div class="mt-4" ng-if="showBlessing">
+    <h4 class="text-light">🌟 “Those who remember me at dawn, I remove their fears before night.” — Mahadev 🌟</h4>
+  </div>
+</div>
+
+<div class="container mt-5" ng-app>
+  <h2 class="text-center mb-4">📅 Kedarnath Yatra – Year-wise Updates</h2>
+
+  <!-- 2025 -->
+  <div class="card mb-4 shadow rounded bg-light border-success">
+    <div class="card-body">
+      <h4 class="text-success">🌿 2025 – Tech Meets Tradition</h4>
+      <ul>
+        <li><strong>GPS Wristbands</strong> for all Yatris for safety & tracking</li>
+        <li> Solar lights, plastic ban, and battery vans started</li>
+        <li><strong>AR/VR Zone</strong> opened showing Shiva legends virtually</li>
+        <li> AI-powered cloudburst early-warning systems deployed</li>
+        <li> 5+ lakh trees planted in "Green Kedarnath Mission"</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2024 -->
+  <div class="card mb-4 shadow rounded bg-white border-primary">
+    <div class="card-body">
+      <h4 class="text-primary"> 2024 – Spiritual Expansion</h4>
+      <ul>
+        <li>Shiv Mahapuran Katha organized at Rudraprayag</li>
+        <li> New <strong>meditation caves</strong> opened for spiritual seekers</li>
+        <li> New shelters, bio-toilets, & women's help centers launched</li>
+        <li>250m long mural added near Kedarnath temple</li>
+        <li>Wi-Fi zones & road upgrades from Rishikesh to Sonprayag</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2023 -->
+  <div class="card mb-4 shadow rounded bg-light border-danger">
+    <div class="card-body">
+      <h4 class="text-danger">📈 2023 – Post-Pandemic Revival</h4>
+      <ul>
+        <li> Record-breaking 18 lakh+ pilgrims visited</li>
+        <li>Ropeway from Sonprayag–Kedarnath project approved</li>
+        <li> Live Aarti started via YouTube & TV</li>
+        <li>Helicopter booking moved online</li>
+        <li>12+ disaster relief centers installed</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+  <!-- Devotional Quote -->
+  <div class="quote-carousel">
+    Har Har Mahadev! In the roar of thunder and the silence of snow, Lord Shiva's presence can be felt — eternal and boundless.
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2025 Kedarnath Yatra | Created with Devotion and Divinity
+  </div>
+
+  <!-- AngularJS Script -->
+  <script>
+    angular.module('yatraApp', [])
+    .controller('AboutController', function($scope) {
+      $scope.aboutTimeline = [
+        {
+          title: "Ancient Origins (Mythological Era)",
+          brief: "Kedarnath’s story dates back to the Mahabharata. The Pandavas sought Lord Shiva after the war.",
+          detail: "To avoid them, Shiva took the form of a bull and vanished into the ground. His hump appeared in Kedarnath, where the temple was later built.",
+          showDetail: false
+        },
+        {
+          title: "Shiva’s Presence in the Himalayas",
+          brief: "It is believed Lord Shiva meditates in the higher reaches of the Himalayas.",
+          detail: "Yogis and sages experience an unexplainable divine energy around Kedarnath, connecting to Shiva's cosmic energy.",
+          showDetail: false
+        },
+        {
+          title: "Temple Construction (~8th Century)",
+          brief: "The original temple was rebuilt by Adi Shankaracharya around the 8th century.",
+          detail: "Shankaracharya established the temple near the Mandakini river and is believed to have attained samadhi nearby.",
+          showDetail: false
+        },
+        {
+          title: "Char Dham Importance",
+          brief: "Kedarnath is one of the 12 Jyotirlingas and a key site in the Char Dham pilgrimage.",
+          detail: "It symbolizes spiritual liberation (moksha) and draws millions each year seeking divine blessings.",
+          showDetail: false
+        },
+        {
+          title: "Cloudburst & Divine Protection (2013)",
+          brief: "A devastating flood in 2013 washed away everything — but the Kedarnath temple stood firm.",
+          detail: "A huge boulder mysteriously shielded the temple. Devotees believe it was Lord Shiva's own protection.",
+          showDetail: false
+        },
+        {
+          title: "Jyotirlinga Power & Belief",
+          brief: "Each Jyotirlinga is said to radiate infinite light (jyoti) and energy.",
+          detail: "Pilgrims often describe experiencing peace, tears, and emotional awakening just by standing near Kedarnath temple.",
+          showDetail: false
+        }
+      ];
+
+      $scope.toggleDetail = function(item) {
+        item.showDetail = !item.showDetail;
+      };
+
+
+      $scope.showCloudburst = false;
+        $scope.showLingamInfo = false;
+        $scope.selectedPlace = null;
+
+        $scope.selectedWonder = null;
+        $scope.flip1 = false;
+        $scope.flip2 = false;
+        $scope.flip3 = false;
+        $scope.showBlessing = false;
+
+
+    });
+  </script>
+
+</body>
+</html>

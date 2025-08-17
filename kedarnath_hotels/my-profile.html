@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="profileApp" ng-controller="ProfileController">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile - Kedarnath Yatra</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: linear-gradient(120deg, #c6f1e7, #fef9f9);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .profile-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .nav-tabs .nav-link.active {
+      background-color: #1c7c7d;
+      color: white;
+      border: none;
+    }
+    .nav-tabs .nav-link {
+      color: #1c7c7d;
+    }
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body ng-init="loadProfile()">
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 profile-card p-4">
+      <div class="text-center mb-4">
+        <img src="https://i.pravatar.cc/150?u={{user.email}}" class="profile-img" alt="User Photo">
+        <h3 class="mt-3">{{user.name}}</h3>
+        <p class="text-muted">{{user.email}}</p>
+      </div>
+
+      <ul class="nav nav-tabs justify-content-center mb-4" id="profileTabs">
+        <li class="nav-item">
+          <a class="nav-link active" data-bs-toggle="tab" href="#bookings">My Bookings</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="tab" href="#edit">Edit Profile</a>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Bookings -->
+        <div class="tab-pane fade show active" id="bookings">
+          <div ng-if="bookings.length === 0" class="text-center text-muted">No bookings yet.</div>
+          <div class="card mb-3" ng-repeat="b in bookings">
+            <div class="card-body">
+              <h5 class="card-title">{{b.packageName}}</h5>
+              <p class="card-text">Date: {{b.date}} | Guests: {{b.guests}}</p>
+              <span class="badge bg-success">Confirmed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Profile -->
+        <div class="tab-pane fade" id="edit">
+          <form ng-submit="updateProfile()">
+            <div class="mb-3">
+              <label>Name</label>
+              <input type="text" class="form-control" ng-model="user.name" required>
+            </div>
+            <div class="mb-3">
+              <label>Phone</label>
+              <input type="tel" class="form-control" ng-model="user.phone" required>
+            </div>
+            <div class="mb-3">
+              <label>Address</label>
+              <textarea class="form-control" ng-model="user.address" rows="3"></textarea>
+            </div>
+            <button class="btn btn-primary w-100">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AngularJS + Bootstrap JS -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const app = angular.module('profileApp', []);
+  app.controller('ProfileController', function($scope, $http) {
+    $scope.user = {};
+    $scope.bookings = [];
+
+    $scope.loadProfile = function() {
+      const username = localStorage.getItem("loggedInUser");
+
+      if (!username) {
+        alert("User not logged in.");
+        window.location.href = "register-booking.html";
+        return;
+      }
+
+      // First fetch full user details using username (to get userId)
+      $http.get("http://localhost:8089/auth/getting", {
+        params: { username: username }
+      }).then(function(response) {
+        $scope.user = response.data;
+        const userId = $scope.user.id;
+
+        // Load bookings by userId
+        $http.get("http://localhost:8089/api/bookings/user/" + userId).then(function(resp) {
+          $scope.bookings = resp.data;
+        });
+
+      }).catch(function(error) {
+        console.error("Failed to fetch user:", error);
+        alert("Something went wrong loading your profile.");
+      });
+    };
+
+    $scope.updateProfile = function() {
+      const userId = $scope.user.id;
+      $http.post("http://localhost:8089/api/user/update/" + userId, $scope.user).then(function(response) {
+        alert("Profile updated successfully!");
+        $scope.user = response.data;
+      }, function(error) {
+        alert("Update failed.");
+      });
+    };
+  });
+</script>
+</body>
+</html>
+ 

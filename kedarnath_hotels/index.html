@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="yatraApp" ng-controller="MainController">
+<head>
+  <meta charset="UTF-8">
+  <title>Kedarnath Yatra - Spiritual Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- AngularJS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                  url('https://source.unsplash.com/1600x900/?himalaya,mountains,temple') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+    }
+
+    .overlay {
+      padding-top: 4rem;
+      text-align: center;
+    }
+
+    .card-custom {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem auto;
+      max-width: 600px;
+    }
+
+    .floating-quote {
+      position: absolute;
+      color: #fff9c4;
+      animation: float 20s infinite linear;
+      font-size: 1.1rem;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Quotes -->
+  <div class="floating-quote" ng-repeat="quote in quotes" ng-style="quote.style">
+    🌸 {{quote.text}} 🌸
+  </div>
+
+  <div class="overlay">
+    <div class="card card-custom text-white">
+      <h1 class="mb-4">🕉 Kedarnath Yatra - 2025 🕉</h1>
+
+      <h4 class="mb-3">Welcome to the Sacred Journey!</h4>
+      <p class="mb-2">Plan your trip, know the weather, and stay spiritually connected.</p>
+
+      <div class="mt-4">
+        <h5>🌤 Current Weather in Kedarnath:</h5>
+        <p ng-if="weather">
+          <strong>{{weather.name}}</strong> - {{weather.weather[0].description | uppercase}} <br>
+          🌡 Temp: {{weather.main.temp}}°C | 💨 Wind: {{weather.wind.speed}} m/s
+        </p>
+        <p ng-if="!weather">Loading weather...</p>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-warning" onclick="location.href='register.html'">Register Now</button>
+        <button class="btn btn-light" onclick="location.href='donation.html'">Make a Donation</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const app = angular.module('yatraApp', []);
+
+    app.controller('MainController', function($scope, $http, $interval) {
+      const apiKey = "YOUR_API_KEY"; // Replace with your OpenWeatherMap API key
+      const kedarnathCoords = { lat: 30.7352, lon: 79.0669 };
+
+      $scope.weather = null;
+
+      function fetchWeather() {
+        const url = `https://api.openweathermap.org/data/2.5/weather?lat=${kedarnathCoords.lat}&lon=${kedarnathCoords.lon}&appid=${apiKey}&units=metric`;
+        $http.get(url).then(res => {
+          $scope.weather = res.data;
+        }).catch(() => {
+          $scope.weather = null;
+        });
+      }
+
+      fetchWeather();
+      $interval(fetchWeather, 600000); // Refresh every 10 minutes
+
+      $scope.quotes = [
+        { text: "ॐ नमः शिवाय", style: { left: "10%", animationDelay: "0s" } },
+        { text: "हर हर महादेव!", style: { left: "50%", animationDelay: "5s" } },
+        { text: "Faith Moves Mountains", style: { left: "70%", animationDelay: "10s" } },
+        { text: "ॐ त्र्यम्बकं यजामहे", style: { left: "30%", animationDelay: "15s" } }
+      ];
+    });
+  </script>
+
+</body>
+</html>

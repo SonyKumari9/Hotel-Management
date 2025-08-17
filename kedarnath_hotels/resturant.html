@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="restaurantApp" ng-controller="RestaurantController">
+<head>
+  <meta charset="UTF-8">
+  <title>Nath Restaurant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Bootstrap & AngularJS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .nav-pills .nav-link.active {
+      background-color: #ff5f6d;
+    }
+
+    .card {
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 15px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-top: 20px;
+    }
+
+    .step-box {
+      background: #fff3cd;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 10px 0;
+      border-left: 5px solid #ffc107;
+    }
+
+    .order-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .pay-btn {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .done-btn {
+      background-color: #6f42c1;
+      color: white;
+    }
+  </style>
+</head>
+<body class="p-4">
+
+  <div class="container text-center">
+    <h1 class="text-danger mb-4">🍽️ Welcome to Nath Restaurant</h1>
+
+    <!-- Navigation Tabs -->
+    <ul class="nav nav-pills justify-content-center mb-4" id="pills-tab">
+      <li class="nav-item">
+        <button class="nav-link active" ng-click="tab = 'menu'">Menu</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" ng-click="tab = 'order'">My Order</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" ng-click="tab = 'payment'">Payment</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" ng-click="tab = 'confirmation'">Order Confirmation</button>
+      </li>
+    </ul>
+
+    <!-- Menu Section -->
+    <div ng-show="tab === 'menu'">
+      <h2 class="section-title text-primary">🍕 Food Menu</h2>
+      <div class="row">
+        <div class="col-md-4" ng-repeat="item in menu">
+          <div class="card mb-3">
+            <img ng-src="{{item.image}}" class="card-img-top" height="200">
+            <div class="card-body">
+              <h5 class="card-title">{{item.name}}</h5>
+              <p class="card-text">₹{{item.price}}</p>
+              <button class="btn btn-sm order-btn" ng-click="addToOrder(item)">Add to Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Section -->
+    <div ng-show="tab === 'order'">
+      <h2 class="section-title text-success">🛒 Your Order</h2>
+      <ul class="list-group">
+        <li class="list-group-item" ng-repeat="item in orderList">
+          {{item.name}} - ₹{{item.price}}
+          <button class="btn btn-sm btn-danger float-end" ng-click="removeItem($index)">Remove</button>
+        </li>
+      </ul>
+      <h4 class="mt-3">Total: ₹{{getTotal()}}</h4>
+    </div>
+
+    <!-- Payment Section -->
+    <div ng-show="tab === 'payment'">
+      <h2 class="section-title text-info">💳 Payment</h2>
+      <div class="step-box">
+        <label>Name:</label>
+        <input type="text" class="form-control mb-2" ng-model="paymentDetails.name">
+        <label>Card Number:</label>
+        <input type="text" class="form-control mb-2" ng-model="paymentDetails.card">
+        <label>UPI ID:</label>
+        <input type="text" class="form-control mb-2" ng-model="paymentDetails.upi">
+        <button class="btn pay-btn mt-2" ng-click="makePayment()">Make Payment</button>
+      </div>
+    </div>
+
+    <!-- Confirmation Section -->
+    <div ng-show="tab === 'confirmation'">
+      <h2 class="section-title text-purple">✅ Confirmation</h2>
+      <div class="alert alert-success" ng-show="orderPlaced">
+        <h4>🎉 Order Placed Successfully!</h4>
+        <p>Thanks {{paymentDetails.name}}, your food is on the way!</p>
+        <p>Total Paid: ₹{{getTotal()}}</p>
+        <button class="btn done-btn" ng-click="resetAll()">Order Again</button>
+      </div>
+      <div class="alert alert-warning" ng-show="!orderPlaced">
+        Please complete payment to confirm your order.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    angular.module('restaurantApp', [])
+      .controller('RestaurantController', function($scope, $http) {
+        $scope.tab = 'menu';
+
+        $scope.menu = [
+          { name: "Margherita Pizza", price: 199, image: "https://source.unsplash.com/400x300/?pizza" },
+          { name: "Veg Burger", price: 149, image: "https://source.unsplash.com/400x300/?burger" },
+          { name: "Paneer Biryani", price: 249, image: "https://source.unsplash.com/400x300/?biryani" },
+          { name: "French Fries", price: 99, image: "https://source.unsplash.com/400x300/?fries" },
+          { name: "Cold Coffee", price: 89, image: "https://source.unsplash.com/400x300/?coffee" }
+        ];
+
+        $scope.orderList = [];
+        $scope.paymentDetails = {};
+        $scope.orderPlaced = false;
+
+        $scope.addToOrder = function(item) {
+          $scope.orderList.push(item);
+        };
+
+        $scope.removeItem = function(index) {
+          $scope.orderList.splice(index, 1);
+        };
+
+        $scope.getTotal = function() {
+          return $scope.orderList.reduce((sum, item) => sum + item.price, 0);
+        };
+
+        $scope.makePayment = function() {
+          if ($scope.paymentDetails.name && ($scope.paymentDetails.card || $scope.paymentDetails.upi)) {
+            $http.post("http://localhost:8089/api/order", {
+              name: $scope.paymentDetails.name,
+              order: $scope.orderList,
+              total: $scope.getTotal(),
+              paymentType: $scope.paymentDetails.card ? "Card" : "UPI"
+            }).then(response => {
+              console.log("Order Placed:", response.data);
+              $scope.orderPlaced = true;
+              $scope.tab = 'confirmation';
+            }, error => {
+              console.error("Backend error:", error);
+            });
+          } else {
+            alert("Please enter all payment details.");
+          }
+        };
+
+        $scope.resetAll = function() {
+          $scope.orderList = [];
+          $scope.paymentDetails = {};
+          $scope.orderPlaced = false;
+          $scope.tab = 'menu';
+        };
+      });
+  </script>
+
+</body>
+</html>

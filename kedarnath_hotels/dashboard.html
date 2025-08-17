@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="yatraDashboardApp">
+<head>
+  <meta charset="UTF-8">
+  <title>🕉️ Yatra Portal Dashboard</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .dashboard-header {
+      background: linear-gradient(90deg, #3f51b5, #2196f3);
+      color: white;
+      padding: 20px 30px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      margin-bottom: 30px;
+    }
+    .metric-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .metric-value {
+      font-size: 32px;
+      font-weight: bold;
+      color: #28a745;
+    }
+    .section-title {
+      font-weight: bold;
+      font-size: 20px;
+      margin-top: 30px;
+      color: #333;
+    }
+
+    .card {
+  transition: all 0.2s ease-in-out;
+}
+.card:hover {
+  transform: scale(1.02);
+}
+
+  </style>
+</head>
+<body ng-controller="DashboardController">
+
+  <div class="dashboard-header text-center">
+    <h1 class="mb-1">🕉️ Kedarnath Yatra Portal - Admin Dashboard</h1>
+    <p>Monitor pilgrims, bookings, orders, and activities</p>
+  </div>
+
+  <div class="container">
+
+    <!-- Metrics Section -->
+    <div class="row text-center">
+
+      <div class="col-md-3 mb-4" ng-repeat="card in metrics">
+        <div class="card p-4">
+          <div class="metric-title mb-2">{{card.title}}</div>
+          <div class="metric-value">{{card.value}}</div>
+          <div class="text-muted">{{card.subtitle}}</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Recent Bookings -->
+    <div class="section-title">📆 Upcoming Bookings</div>
+    <div class="table-responsive mt-3">
+      <table class="table table-striped table-bordered">
+        <thead class="thead-dark">
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Yatra Date</th>
+            <th>Package</th>
+            <th>Hotel</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="b in bookings">
+            <td>{{$index + 1}}</td>
+            <td>{{b.name}}</td>
+            <td>{{b.date | date:'dd MMM y'}}</td>
+            <td>{{b.package}}</td>
+            <td>{{b.hotel}}</td>
+            <td><span class="badge badge-success">{{b.status}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Contact Requests -->
+    <div class="section-title"> Emergency/Help Requests</div>
+<div class="row mt-3">
+  <div class="col-md-4 mb-4" ng-repeat="req in contacts">
+    <div class="card shadow-sm p-3" style="border-left: 5px solid #dc3545; border-radius: 12px;">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h6 class="mb-1"><strong>{{req.name}}</strong></h6>
+          <p class="mb-1 text-muted">{{req.issue}}</p>
+        </div>
+        <span class="badge"
+          ng-class="{
+            'badge-danger': req.status === 'Requested',
+            'badge-warning': req.status === 'Accepted',
+            'badge-success': req.status === 'Confirmed'
+          }">
+          {{req.status}}
+        </span>
+      </div>
+
+      <div class="btn-group btn-group-sm mt-2 w-100" role="group">
+        <button class="btn btn-outline-danger" ng-click="req.status = 'Requested'">Request</button>
+        <button class="btn btn-outline-warning" ng-click="req.status = 'Accepted'">Accept</button>
+        <button class="btn btn-outline-success" ng-click="req.status = 'Confirmed'">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+
+  <!-- AngularJS & Script -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script>
+    angular.module('yatraDashboardApp', [])
+      .controller('DashboardController', function($scope) {
+        $scope.metrics = [
+          { title: "Total Yatris", value: 13450, subtitle: "Pilgrims Registered" },
+          { title: "Hotel Bookings", value: 6780, subtitle: "Rooms Reserved" },
+          { title: "Pooja Samagri Orders", value: 4512, subtitle: "Kits Delivered" },
+          { title: "Travel Packages", value: 3240, subtitle: "Buses/Shared Cabs" },
+          { title: "Pending Deliveries", value: 128, subtitle: "Yet to Dispatch" },
+          { title: "Total Revenue", value: "₹1.58 Cr", subtitle: "Earnings till date" },
+          { title: "Emergency Calls", value: 42, subtitle: "Last 24 Hours" },
+          { title: "Upcoming Trips", value: 119, subtitle: "In next 5 days" }
+        ];
+
+        $scope.bookings = [
+          { name: "Ravi Kumar", date: new Date(2025, 7, 5), package: "Deluxe", hotel: "Tridev Bhawan", status: "Confirmed" },
+          { name: "Meena Singh", date: new Date(2025, 7, 7), package: "Standard", hotel: "Himalaya View", status: "Confirmed" },
+          { name: "Pooja Das", date: new Date(2025, 7, 8), package: "Premium", hotel: "Om Residency", status: "Pending" }
+        ];
+
+        $scope.contacts = [
+          { name: "Ramesh Gupta", issue: "Lost ID proof" },
+          { name: "Anita Verma", issue: "Need wheelchair support" },
+          { name: "Mohan Lal", issue: "Delayed bus pickup" }
+        ];
+      });
+  </script>
+</body>
+</html>

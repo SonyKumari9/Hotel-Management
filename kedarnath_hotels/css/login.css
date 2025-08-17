@@ -1,0 +1,168 @@
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://img.traveltriangle.com/blog/wp-content/uploads/2019/12/Kedarnath-Temple.jpg') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      padding: 40px 30px;
+      border-radius: 15px;
+      width: 400px;
+      color: white;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      animation: fadeIn 1.5s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .login-box h2 {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #24de0c;
+      text-shadow: 2px 2px #000;
+    }
+
+    .form-control {
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: none;
+      padding: 12px;
+    }
+
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(45deg, #00e676, #00c853);
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(45deg, #00c853, #009624);
+      transform: scale(1.05);
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 15px;
+      color: #e0e0e0;
+    }
+
+    .register-link a {
+      color: #80ffea;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    #error {
+      color: #ff6f61;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    /* Rain effect */
+    .rain {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .drop {
+      position: absolute;
+      width: 1px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.2);
+      animation: fall 0.8s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100px); }
+      100% { transform: translateY(100vh); }
+    }
+
+    /* Thunder / lightning */
+    .lightning {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      z-index: -2;
+      opacity: 0;
+      animation: lightningFlash 7s infinite;
+    }
+
+    @keyframes lightningFlash {
+      0%, 97%, 100% { opacity: 0; }
+      98% { opacity: 0.8; }
+      99% { opacity: 0; }
+    }
+
+    /* Glowing floating dots */
+    .glow {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: fall 10s linear infinite;
+      opacity: 0.5;
+      z-index: -1;
+    }
+  
+
+
+  .mist {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background: url('http://localhost:8089/images/morning_logo.jpg') repeat-x;
+  background-size: contain;
+  opacity: 0.15;
+  animation: moveMist 80s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes moveMist {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+  

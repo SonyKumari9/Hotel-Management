@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kedarnath Hotel - Register</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(35, 144, 19, 0.3), rgba(10, 232, 55, 0.5)),
+    url('http://localhost:8089/images/shiv.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -2;
+  transform: scale(1.1);
+  filter: brightness(0.95);
+}
+
+
+
+    canvas#snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .register-card {
+      background-color: rgba(255, 255, 255, 0.92);
+      padding: 40px;
+      border-radius: 15px;
+      width: 400px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    .register-card h2 {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 25px;
+      color: #344038;
+    }
+
+    .form-control {
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    .btn-register {
+      background-color: #28a745;
+      font-weight: bold;
+      color: white;
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .btn-register:hover {
+      background-color: #218838;
+    }
+
+    #message {
+      margin-top: 15px;
+      color: red;
+      text-align: center;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow"></canvas>
+
+  <div class="register-card">
+    <h2>Kedarnath Yatri Registration</h2>
+    <form onsubmit="registerUser(event)" autocomplete="off">
+      <input type="text" id="username" name="username" class="form-control" placeholder="Username" required>
+      <input type="password" id="password" name="password" class="form-control" placeholder="Password (max 6 characters)" required maxlength="6" minlength="4">
+      <input type="text" id="name" name="name" class="form-control" placeholder="Full Name" required>
+      <input type="email" id="email" name="email" class="form-control" placeholder="Email Address" required>
+      <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="Mobile Number (10 digits)" pattern="[0-9]{10}" maxlength="10" required>
+      <button type="submit" class="btn btn-register">Create Account</button>
+    </form>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    function registerUser(event) {
+      event.preventDefault();
+
+      const user = {
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value.trim(),
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        mobile: document.getElementById("mobile").value.trim()
+      };
+
+      fetch("http://localhost:8089/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(user)
+      })
+      .then(res => {
+        if (res.ok) {
+          alert("Registration successful!");
+          window.location.href = "login.html";
+        } else if (res.status === 409) {
+          throw new Error("Username already exists.");
+        } else {
+          throw new Error("Registration failed. Try again.");
+        }
+      })
+      .catch(err => {
+        document.getElementById("message").innerText = err.message;
+      });
+    }
+  </script>
+
+  <script>
+    // Snow effect
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    let flakes = [];
+
+    function createFlakes() {
+      for (let i = 0; i < 150; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 4 + 1,
+          d: Math.random() * 1
+        });
+      }
+    }
+
+    function drawFlakes() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "white";
+      ctx.beginPath();
+      for (let i = 0; i < flakes.length; i++) {
+        let f = flakes[i];
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+      }
+      ctx.fill();
+      moveFlakes();
+    }
+
+    let angle = 0;
+
+    function moveFlakes() {
+      angle += 0.01;
+      for (let i = 0; i < flakes.length; i++) {
+        let f = flakes[i];
+        f.y += Math.pow(f.d, 2) + 1;
+        f.x += Math.sin(angle) * 2;
+
+        if (f.y > height) {
+          flakes[i] = {
+            x: Math.random() * width,
+            y: 0,
+            r: f.r,
+            d: f.d
+          };
+        }
+      }
+    }
+
+    createFlakes();
+    setInterval(drawFlakes, 25);
+
+    // Update canvas size if window resizes
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kedarnath Yatri Support</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .nav-tabs .nav-link.active {
+      background-color: #007bff;
+      color: white;
+    }
+    .lang-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container mt-5 p-4 bg-white shadow rounded position-relative">
+  <button class="btn btn-sm btn-outline-danger lang-btn" onclick="window.location.href='support.html'" >Close</button>
+  <button class="btn btn-sm btn-outline-secondary lang-btn" onclick="toggleLanguage()" style="margin-right: 5%;">हिंदी ↔ English</button>
+
+  <h2 class="mb-4 text-center">Kedarnath Yatri Support Center</h2>
+
+  <ul class="nav nav-tabs" id="supportTabs" role="tablist">
+    <li class="nav-item"><button class="nav-link active" type="button" data-bs-toggle="tab" data-bs-target="#alert">Emergency</button></li>
+    <li class="nav-item"><button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#helpline">Helplines</button></li>
+    <li class="nav-item"><button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#weather">Weather</button></li>
+    <li class="nav-item"><button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#lost">Lost & Found</button></li>
+    <li class="nav-item"><button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#faq">FAQs</button></li>
+  </ul>
+
+  <div class="tab-content p-3 border border-top-0">
+
+    <!-- Emergency -->
+    <div class="tab-pane fade show active" id="alert">
+      <div class="alert alert-danger">
+        <strong>Important Notice:</strong> Due to heavy rainfall, the Yatra route will be paused tomorrow from 6 AM to 10 AM.
+      </div>
+    </div>
+
+    <!-- Helplines -->
+    <div class="tab-pane fade" id="helpline">
+      <h4 class="text-primary">Helpline Numbers</h4>
+      <ul class="list-group" id="helplineList">
+        <li class="list-group-item">Loading helplines...</li>
+      </ul>
+    </div>
+
+    <!-- Weather -->
+    <div class="tab-pane fade" id="weather">
+      <h5>Current Weather at Kedarnath</h5>
+      <p id="weather-data">Loading weather...</p>
+      <a href="https://www.google.com/maps/place/Kedarnath" target="_blank" class="btn btn-outline-primary mt-2">📍 View on Google Maps</a>
+    </div>
+
+    <!-- Lost & Found -->
+    <div class="tab-pane fade" id="lost">
+      <h5>Lost & Found Report</h5>
+      <form id="lostForm">
+        <div class="row">
+          <div class="col-md-4">
+            <input class="form-control my-2" type="text" id="lostName" placeholder="Your Name" required>
+            <input class="form-control my-2" type="text" id="lostContact" placeholder="Contact Number" required maxlength="12">
+          </div>
+          <div class="col-md-4">
+            <input class="form-control my-2" type="text" id="lostItem" placeholder="Lost Item" required maxlength="30">
+            <input class="form-control my-2" type="text" id="lostLocation" placeholder="Last Seen Location" required>
+          </div>
+          <div class="col-md-4">
+            <input class="form-control my-2" type="date" id="lostDate" required>
+            <button type="submit" class="btn btn-primary mt-2">Submit Report</button>
+          </div>
+        </div>
+      </form>
+      <div class="text-success mt-2" id="lostMsg"></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="tab-pane fade" id="faq">
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ans1">How do I register for the Yatra?</button>
+          </h2>
+          <div id="ans1" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              Register online via the Uttarakhand Government Yatra portal or offline counters at Rishikesh/Haridwar.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ans2">Are medical facilities available during the Yatra?</button>
+          </h2>
+          <div id="ans2" class="accordion-collapse collapse">
+            <div class="accordion-body">
+               Yes, there are medical camps and first aid facilities available at various points along the route.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ans2">What documents are required for Kedarnath Yatra?</button>
+          </h2>
+          <div id="ans2" class="accordion-collapse collapse">
+            <div class="accordion-body">
+             You need a valid government-issued ID proof and Yatra registration slip.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ans2">
+              What is the best time to visit Kedarnath?</button>
+          </h2>
+          <div id="ans2" class="accordion-collapse collapse">
+            <div class="accordion-body">
+             May to June and September to October are considered the best times for the Yatra due to pleasant weather.
+          </div>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- WhatsApp Support -->
+  <div class="text-center mt-4">
+    <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn btn-success">Chat on WhatsApp</a>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Lost Form Script -->
+<script>
+document.getElementById("lostForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const payload = {
+    name: document.getElementById("lostName").value,
+    contact: document.getElementById("lostContact").value,
+    itemDescription: document.getElementById("lostItem").value,
+    locationFound: document.getElementById("lostLocation").value,
+    date: document.getElementById("lostDate").value,
+  };
+
+  try {
+    const res = await fetch("http://localhost:8089/api/lostfound/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      document.getElementById("lostMsg").textContent = `Thanks ${payload.name}, your lost item (${payload.itemDescription}) is reported.`;
+      this.reset();
+    } else {
+      document.getElementById("lostMsg").textContent = "Failed to submit. Please try again.";
+    }
+  } catch (err) {
+    document.getElementById("lostMsg").textContent = "Server error. Try again later.";
+  }
+});
+</script>
+
+<!-- Weather Script -->
+<script>
+async function loadWeather() {
+  try {
+    const res = await fetch("http://localhost:8089/api/weather/Kedarnath");
+    const data = await res.json();
+    const temp = data.main?.temp;
+    const desc = data.weather?.[0]?.description;
+    if (temp && desc) {
+      document.getElementById("weather-data").textContent = `${temp}°C, ${desc}`;
+    } else {
+      document.getElementById("weather-data").textContent = "Weather data incomplete.";
+    }
+  } catch (err) {
+    document.getElementById("weather-data").textContent = "Unable to fetch weather.";
+  }
+}
+loadWeather();
+</script>
+
+<!-- Helpline Script -->
+<script>
+fetch('http://localhost:8089/api/helplines/all')
+  .then(response => response.json())
+  .then(data => {
+    const list = document.getElementById("helplineList");
+    list.innerHTML = ""; // clear placeholder
+    data.forEach(item => {
+      const li = document.createElement("li");
+      li.className = "list-group-item";
+      li.innerHTML = `${item.department}: <strong>${item.contactNumber}</strong>`;
+      list.appendChild(li);
+    });
+  })
+  .catch(() => {
+    document.getElementById("helplineList").innerHTML = "<li class='list-group-item text-danger'>Unable to load helplines.</li>";
+  });
+</script>
+
+<!-- Language Toggle -->
+<script>
+function toggleLanguage() {
+  alert("Multilingual support coming soon!");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pooja & Seva Booking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      background: #000;
+      overflow-x: hidden;
+    }
+
+    .bg-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: url('http://localhost:8089/images/samagree_pic.jpg') no-repeat center center fixed;
+      background-size: cover;
+      animation: zoomIn 30s ease-in-out infinite alternate;
+    }
+
+    .clouds {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: url('clouds.png') repeat-x; /* Use your own cloud image */
+      animation: moveClouds 60s linear infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes moveClouds {
+      from { background-position: 0 0; }
+      to { background-position: -2000px 0; }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .rain {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('rain-overlay.gif') repeat; /* Use your own rain image */
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .pooja-box {
+      background-color: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(8px);
+      padding: 30px;
+      border-radius: 20px;
+      margin-top: 80px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+    }
+
+    h2 {
+      color: #fff9c4;
+      text-shadow: 0 0 15px #ffc107;
+      font-weight: bold;
+    }
+
+    .form-label {
+      color: #ffeb3b;
+      font-weight: 500;
+    }
+
+    .btn-glow {
+      background: linear-gradient(to right, #ffca28, #ff9800);
+      border: none;
+      font-weight: bold;
+      color: black;
+      box-shadow: 0 0 15px #ffca28;
+    }
+
+    .btn-glow:hover {
+      box-shadow: 0 0 25px #fff176;
+      transform: scale(1.02);
+    }
+
+    .spiritual-symbol {
+      font-size: 50px;
+      text-align: center;
+      margin-bottom: 10px;
+      color: #fff176;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { text-shadow: 0 0 10px #fff, 0 0 20px #ffd700; }
+      50% { text-shadow: 0 0 20px #fff, 0 0 40px #ffd700; }
+    }
+
+    @media (max-width: 768px) {
+      .pooja-box {
+        margin-top: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-container">
+    <div class="clouds"></div>
+    <div class="rain"></div>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 pooja-box">
+        <div class="spiritual-symbol text-center"></div>
+        <h2 class="text-center mb-4">Pooja & Seva Booking</h2>
+
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Select Pooja</label>
+            <select class="form-select">
+              <option disabled selected>-- Choose a Pooja --</option>
+              <option>🔱 Rudrabhishek - ₹1100</option>
+              <option>🕉️ Maha Rudrabhishek - ₹2100</option>
+              <option>🌺 Laghu Rudrabhishek - ₹501</option>
+              <option>🪔 Parthiv Shivling Puja - ₹1501</option>
+              <option>🙏 General Pooja - ₹301</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <select class="form-select">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>5</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="devoteeName">Devotee Name</label>
+            <input type="text" class="form-control" id="devoteeName" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="wish">Special Wishes (Optional)</label>
+            <textarea class="form-control" id="wish" rows="3" placeholder="e.g. Bless our family with good health..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-glow w-100">Book Pooja Now</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
